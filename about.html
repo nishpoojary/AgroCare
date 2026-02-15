@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About AgroCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #166534;
+            --secondary: #4ade80;
+            --text: #1e293b;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* BACKGROUND IMAGE ADDED HERE */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('img.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.6); /* Slightly transparent for a premium look */
+            max-width: 800px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin: 40px 20px;
+            animation: fadeInUp 0.8s ease-out;
+            backdrop-filter: blur(5px); /* Optional: blurs the background behind the card */
+        }
+
+        h1 { font-size: 2.5rem; text-align: center; color: var(--text); margin-top: 0; }
+        h1 span { color: var(--primary); }
+
+        /* --- Image Section --- */
+        .image-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 15px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.1);
+        }
+
+        .mission-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .features li:hover {
+            transform: translateX(10px);
+            color: var(--primary);
+        }
+
+        .features li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* --- Contact Box --- */
+        .contact-box {
+            background: #f0fdf4;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-box:hover {
+            box-shadow: 0 5px 15px rgba(22, 101, 52, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .contact-box h3 { margin-top: 0; display: flex; align-items: center; gap: 10px; }
+
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 30px auto 0;
+            transition: background 0.3s, transform 0.2s;
+            display: flex;
+            width: fit-content;
+        }
+
+        .btn-home:hover {
+            background: #14532d;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="about-card">
+        <h1><span>About</span> AgroCare</h1>
+
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Lush Green Farm">
+        </div>
+
+        <p class="mission-text">
+            Welcome to <strong>AgroCare</strong>, your all-in-one digital farming companion. Our mission is to bridge the gap between traditional farming and modern technology.
+        </p>
+
+        <h3>What we do:</h3>
+        <ul class="features">
+            <li><strong>Smart Analysis:</strong> Real-time fertilizer recommendations based on crop and soil.</li>
+            <li><strong>Quality Market:</strong> A curated marketplace for organic and chemical fertilizers.</li>
+            <li><strong>Farmer Support:</strong> Optimizing growth stages from seedling to harvest.</li>
+        </ul>
+
+        <div class="contact-box">
+            <h3><i class="fas fa-envelope"></i> Contact Information</h3>
+            <p><strong>Address:</strong> 123 Agriculture Lane, Green Valley, India</p>
+            <p><strong>Email:</strong> support@agrocare.com</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Operating Hours:</strong> Mon - Sat (9:00 AM - 6:00 PM)</p>
+        </div>
+
+        <a href="user_dashboard.php" class="btn-home">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </div>
+
+</body>
+</html>

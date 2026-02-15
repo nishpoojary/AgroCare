@@ -1,0 +1,137 @@
+:root {
+    --agri-green: #2d6a4f;
+    --light-green: #d8f3dc;
+    --gold: #ffb703;
+    --text-dark: #1b4332;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body { margin: 0; font-family: 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: var(--text-dark); }
+
+/* Header Styling */
+.dashboard-header { 
+    background: #fff; padding: 15px 5%; display: flex; 
+    justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.logo { font-size: 1.8rem; margin: 0; color: var(--agri-green); }
+.logo span { color: var(--gold); }
+.profile-meta a { text-decoration: none; color: #64748b; font-weight: 600; margin-left: 20px; font-size: 0.9rem; }
+.logout-link { color: #ef4444 !important; }
+
+/* Partition Tabs */
+.partition-tabs { display: flex; justify-content: center; gap: 15px; margin: 30px 0; }
+.tab-btn { 
+    border: none; background: #fff; padding: 12px 25px; border-radius: 50px; 
+    cursor: pointer; font-weight: 700; color: #64748b; transition: var(--transition);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.tab-btn.active { background: var(--agri-green); color: #fff; transform: translateY(-2px); }
+
+/* Market Specific UI */
+.shop-utility-nav { 
+    max-width: 1200px; margin: 0 auto 20px; display: flex; 
+    justify-content: flex-end; gap: 20px; padding-right: 20px;
+}
+.shop-utility-nav a { text-decoration: none; color: var(--agri-green); font-weight: 700; font-size: 0.85rem; }
+
+/* Grid & Image Fitting (The proper fix) */
+.product-grid { 
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 30px; max-width: 1200px; margin: auto; padding: 20px;
+}
+.product-card { background: #fff; border-radius: 20px; overflow: hidden; transition: var(--transition); border: 1px solid #f1f5f9; }
+.product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+
+.img-frame { position: relative; height: 220px; width: 100%; overflow: hidden; background: #f1f5f9; }
+.img-frame img { 
+    width: 100%; height: 100%; 
+    object-fit: cover; /* This fits the image properly without stretching */
+    transition: var(--transition); 
+}
+.product-card:hover .img-frame img { transform: scale(1.1); filter: brightness(0.7); }
+
+/* Hover Tools */
+.hover-overlay { 
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+    display: flex; gap: 15px; opacity: 0; transition: var(--transition); 
+}
+.product-card:hover .hover-overlay { opacity: 1; }
+.icon-btn { 
+    background: #fff; border: none; width: 45px; height: 45px; border-radius: 50%; 
+    cursor: pointer; color: var(--agri-green); display: flex; align-items: center; justify-content: center;
+}
+
+.card-body { padding: 20px; }
+.price-tag { font-size: 1.4rem; font-weight: 800; color: var(--agri-green); margin: 10px 0; }
+.btn-group { display: flex; gap: 10px; }
+.prime-btn { flex: 1; background: var(--agri-green); color: #fff; text-decoration: none; text-align: center; padding: 12px; border-radius: 10px; font-weight: 700; }
+.cart-add-btn { background: var(--light-green); color: var(--agri-green); padding: 12px 18px; border-radius: 10px; text-decoration: none; }
+
+/* Recommendation Form */
+.form-container { background: #fff; padding: 40px; border-radius: 25px; max-width: 700px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field { margin-bottom: 20px; display: flex; flex-direction: column; }
+.field label { font-weight: 700; margin-bottom: 8px; color: #475569; }
+.field input, .field select { padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 1rem; }
+.submit-analysis-btn { width: 100%; background: var(--agri-green); color: #fff; padding: 16px; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.3s; }
+
+/* View Handling */
+.partition { display: none; }
+.partition.active { display: block; animation: fadeInUp 0.5s ease; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+/* Modern Toast Notification Styles */
+#toast {
+    visibility: hidden;
+    min-width: 280px;
+    background-color: #166534; /* AgroCare Green */
+    color: #fff;
+    text-align: center;
+    border-radius: 12px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+#toast.show {
+    visibility: visible;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+@keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+@keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+/* Container for the whole dashboard content */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers children horizontally */
+}
+
+/* Center the Main Tab Buttons */
+.tab-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+/* Center the Product Grid */
+.product-grid {
+    display: grid;
+    /* This creates a centered, responsive grid */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    justify-content: center;
+    width: 100%;
+}
